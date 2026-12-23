@@ -375,6 +375,122 @@ function populateInsightFilters() {
 }
 
 
+
+
+function renderPriceInsights() {
+    const product = document.getElementById("insightProduct").value;
+    const geo = document.getElementById("insightGeo").value;
+
+    const status = document.getElementById("insightStatus");
+    const latestOutput = document.getElementById("insightLatestPrice");
+    const previousOutput = document.getElementById("insightPreviousPrice");
+    const dollarOutput = document.getElementById("insightDollarChange");
+    const percentageOutput = document.getElementById("insightPercentageChange");
+    const explanation = document.getElementById("insightExplanation");
+
+    // Check that both selections have been made
+    if (!product || !geo) {
+        status.textContent = "Please select both a product and a location.";
+        return;
+    }
+
+    const currency = new Intl.NumberFormat("en-CA", {
+        style: "currency",
+        currency: "CAD"
+    });
+
+    // Find available historical prices for the selected product and location
+    const availableRows = allProducts
+        .filter(row =>
+            row.Products === product &&
+            row.GEO === geo &&
+            String(row.PRICE_STATUS).trim().toLowerCase() === "available" &&
+            String(row.VALUE).trim() !== "" &&
+            Number.isFinite(Number(row.VALUE)) &&
+            Number.isFinite(dateValue(row.REF_DATE).getTime())
+        )
+        .sort((a, b) =>
+            dateValue(a.REF_DATE) - dateValue(b.REF_DATE)
+        );
+
+    // No available prices
+    if (availableRows.length === 0) {
+        latestOutput.textContent = "Not Available";
+        previousOutput.textContent = "Not Available";
+        dollarOutput.textContent = "Not Available";
+        percentageOutput.textContent = "Not Available";
+
+        status.textContent = "No available price observations were found.";
+        explanation.textContent =
+            "There are no recorded available prices for this product and location.";
+        return;
+    }
+
+    // Most recent available observation
+    const latest = availableRows[availableRows.length - 1];
+    const latestPrice = Number(latest.VALUE);
+
+    latestOutput.textContent =
+        `${currency.format(latestPrice)} (${formatMonth(latest.REF_DATE)})`;
+
+    // Only one available observation
+    if (availableRows.length < 2) {
+        previousOutput.textContent = "Not Available";
+        dollarOutput.textContent = "Not Available";
+        percentageOutput.textContent = "Not Available";
+
+        status.textContent = "Only one available price observation was found.";
+        explanation.textContent =
+            `The latest available price is from ${formatMonth(latest.REF_DATE)}. ` +
+            "There is not enough available history to calculate a price change.";
+
+        return;
+    }
+
+    // Previous available observation
+    const previous = availableRows[availableRows.length - 2];
+    const previousPrice = Number(previous.VALUE);
+
+    previousOutput.textContent =
+        `${currency.format(previousPrice)} (${formatMonth(previous.REF_DATE)})`;
+
+    // Calculate dollar change
+    const dollarChange = latestPrice - previousPrice;
+
+    dollarOutput.textContent =
+        `${dollarChange > 0 ? "+" : ""}${currency.format(dollarChange)}`;
+
+    // Calculate percentage change, unless previous price is zero
+    if (previousPrice !== 0) {
+        const percentageChange = (dollarChange / previousPrice) * 100;
+
+        percentageOutput.textContent =
+            `${percentageChange > 0 ? "+" : ""}${percentageChange.toFixed(2)}%`;
+    } else {
+        percentageOutput.textContent = "Not Available";
+    }
+
+    // Explain the result
+    let direction;
+
+    if (dollarChange > 0) {
+        direction = "increased";
+    } else if (dollarChange < 0) {
+        direction = "decreased";
+    } else {
+        direction = "did not change";
+    }
+
+    status.textContent = "Price insights calculated successfully.";
+
+    explanation.textContent =
+        `The recorded price ${direction} between ` +
+        `${formatMonth(previous.REF_DATE)} and ${formatMonth(latest.REF_DATE)}. ` +
+        "The calculation uses the two most recent available observations. " +
+        "These observations may not be consecutive months.";
+}
+
+
 function renderPriceComparison() {
 
     const product1 = document.getElementById("compareProduct1").value;
@@ -839,3 +955,8 @@ provinceFilter.addEventListener(
 document.getElementById("compareBtn")
     .addEventListener("click", renderPriceComparison);
 
+const insightButton = document.getElementById("insightBtn");
+
+if (insightButton) {
+    insightButton.addEventListener("click", renderPriceInsights);
+}
