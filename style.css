@@ -533,3 +533,88 @@ button {
         font-size: 25px;
     }
 }
+
+
+
+/* =====================================
+   STEP 7.2.2 - PROFESSIONAL COLORS
+===================================== */
+
+/* Search button */
+.search-box button {
+    background: #f2a93b;
+    color: #26332b;
+    transition: background 0.2s ease;
+}
+
+.search-box button:hover {
+    background: #e69b32;
+}
+
+/* All dropdown filters */
+select {
+    color: #26332b;
+    border: 1px solid #d5ded8;
+    outline: none;
+}
+
+select:focus {
+    border-color: #176b43;
+    box-shadow: 0 0 0 3px rgba(23, 107, 67, 0.12);
+}
+
+/* Search input */
+.search-box input {
+    border: 1px solid #d5ded8;
+    outline: none;
+}
+
+.search-box input:focus {
+    box-shadow: 0 0 0 3px rgba(23, 107, 67, 0.15);
+}
+
+/* Product comparison button */
+#compareBtn {
+    background: #176b43;
+    color: #ffffff;
+}
+
+#compareBtn:hover {
+    background: #105535;
+}
+
+/* Data status messages */
+#dataStatus,
+#compareStatus {
+    color: #176b43;
+}
+
+/* Tables */
+table th {
+    background: #176b43;
+    color: #ffffff;
+}
+
+table td {
+    color: #34443a;
+}
+
+/* Highlight table rows */
+table tbody tr:nth-child(even) {
+    background: #f5f8f6;
+}
+
+table tbody tr:hover {
+    background: #eaf3ed;
+}
+
+/* Data source note */
+.data-note {
+    color: #718078;
+}
+
+/* Footer */
+footer {
+    background: #173d2c;
+    color: #ffffff;
+}
