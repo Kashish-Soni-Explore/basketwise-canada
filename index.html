@@ -32,9 +32,10 @@
             <div class="search-box">
                 <input
                     type="text"
+                    id="productSearch"
                     placeholder="Search products..."
                 >
-                <button type="button">Search</button>
+                <button type="button" id="searchButton">Search</button>
             </div>
         </section>
 
@@ -59,6 +60,66 @@
             </div>
         </section>
 
+
+<section class="product-section" id="products">
+
+    <h2>Explore Product Prices</h2>
+
+    <p class="section-description">
+        Explore average retail prices across Canada.
+    </p>
+
+    <div class="filters">
+
+        <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Groceries">Groceries</option>
+            <option value="Household">Household</option>
+            <option value="Personal Care">Personal Care</option>
+        </select>
+
+        <select id="provinceFilter">
+            <option value="Canada">Canada</option>
+        </select>
+
+        <select id="monthFilter">
+            <option value="">Loading months...</option>
+        </select>
+
+    </div>
+
+    <p id="dataStatus">Loading product database...</p>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Average Price</th>
+                    <th>Unit</th>
+                    <th>Price Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="productTable">
+            </tbody>
+        </table>
+
+    </div>
+
+    <p class="data-note">
+        Source: Statistics Canada.
+        Prices represent average retail prices,
+        not live prices from individual stores.
+    </p>
+
+</section>
+
+
+        
+        
         <section class="about" id="about">
             <h2>About BasketWise Canada</h2>
             <p>
@@ -72,5 +133,8 @@
         <p>© 2026 BasketWise Canada. All rights reserved.</p>
     </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.5.3/papaparse.min.js"></script>
+<script src="app.js"></script>
+    
 </body>
 </html>
