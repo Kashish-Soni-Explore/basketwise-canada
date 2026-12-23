@@ -131,6 +131,72 @@
 
 </section>
 
+
+        <!-- PRICE INSIGHTS -->
+        <section id="priceInsights">
+            <h2>Price Change Insights</h2>
+
+            <p class="section-description">
+                Understand how product prices have changed
+                over time using historical Statistics Canada data.
+            </p>
+
+            <div class="insights-controls">
+                <label for="insightProduct">Select Product</label>
+                <select id="insightProduct">
+                    <option value="">Select a product</option>
+                </select>
+
+                <label for="insightGeo">Select Location</label>
+                <select id="insightGeo">
+                    <option value="">Select a location</option>
+                </select>
+
+                <button id="insightBtn" type="button">
+                    View Price Insights
+                </button>
+            </div>
+
+            <p id="insightStatus">
+                Select a product and location to view insights.
+            </p>
+
+            <div class="insights-grid">
+
+                <div class="insight-card">
+                    <h3>Latest Recorded Price</h3>
+                    <p id="insightLatestPrice">—</p>
+                </div>
+
+                <div class="insight-card">
+                    <h3>Previous Recorded Price</h3>
+                    <p id="insightPreviousPrice">—</p>
+                </div>
+
+                <div class="insight-card">
+                    <h3>Dollar Change</h3>
+                    <p id="insightDollarChange">—</p>
+                </div>
+
+                <div class="insight-card">
+                    <h3>Percentage Change</h3>
+                    <p id="insightPercentageChange">—</p>
+                </div>
+
+            </div>
+
+            <div id="insightExplanation"></div>
+
+            <p class="data-note">
+                Insights are calculated from the two most recent
+                available observations. They do not represent
+                live supermarket prices.
+            </p>
+        </section>
+
+
+
+        
         <!-- PRODUCT PRICE COMPARISON -->
 <section id="priceComparison">
     <h2>Product Price Comparison</h2>
