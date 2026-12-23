@@ -545,15 +545,30 @@ function renderPriceComparison() {
         }
     });
 
-    // Build latest available price table
+
+    // Build price comparison and change calculations
+
+    const money = value => {
+        return Number(value).toLocaleString("en-CA", {
+            style: "currency",
+            currency: "CAD"
+        });
+    };
+
     let tableHTML = `
-        <h3>Latest Available Prices</h3>
+        <h3>Price Comparison & Change History</h3>
+
+        <div class="comparison-table-wrapper">
         <table>
             <thead>
                 <tr>
                     <th>Product</th>
+                    <th>Previous Month</th>
+                    <th>Previous Price</th>
                     <th>Latest Month</th>
                     <th>Latest Price</th>
+                    <th>Dollar Change</th>
+                    <th>Percentage Change</th>
                 </tr>
             </thead>
             <tbody>
@@ -570,16 +585,72 @@ function renderPriceComparison() {
 
         const latest = availableRows[availableRows.length - 1];
 
+        const previous = availableRows.length >= 2
+            ? availableRows[availableRows.length - 2]
+            : null;
+
+        let dollarChange = null;
+        let percentageChange = null;
+        let changeLabel = "Not Available";
+
+        if (latest && previous) {
+
+            const latestPrice = Number(latest.row.VALUE);
+            const previousPrice = Number(previous.row.VALUE);
+
+            dollarChange = latestPrice - previousPrice;
+
+            if (previousPrice !== 0) {
+                percentageChange =
+                    (dollarChange / previousPrice) * 100;
+            }
+
+            if (dollarChange > 0) {
+                changeLabel = "Price Increased";
+            } else if (dollarChange < 0) {
+                changeLabel = "Price Decreased";
+            } else {
+                changeLabel = "No Change";
+            }
+        }
+
+        const changeColor =
+            dollarChange === null ? "" :
+            dollarChange > 0 ? "#dc2626" :
+            dollarChange < 0 ? "#16a34a" :
+            "#64748b";
+
         tableHTML += `
             <tr>
                 <td>${escapeHTML(product)}</td>
-                <td>${latest ? monthLabel(latest.date) : "Not Available"}</td>
-                <td>${latest
-                    ? Number(latest.row.VALUE).toLocaleString("en-CA", {
-                        style: "currency",
-                        currency: "CAD"
-                    })
-                    : "Not Available"}
+
+                <td>
+                    ${previous ? monthLabel(previous.date) : "Not Available"}
+                </td>
+
+                <td>
+                    ${previous ? money(previous.row.VALUE) : "Not Available"}
+                </td>
+
+                <td>
+                    ${latest ? monthLabel(latest.date) : "Not Available"}
+                </td>
+
+                <td>
+                    ${latest ? money(latest.row.VALUE) : "Not Available"}
+                </td>
+
+                <td style="color:${changeColor};font-weight:bold;">
+                    ${dollarChange !== null
+                        ? (dollarChange > 0 ? "+" : "") + money(dollarChange)
+                        : "Not Available"}
+                </td>
+
+                <td style="color:${changeColor};font-weight:bold;">
+                    ${percentageChange !== null
+                        ? (percentageChange > 0 ? "+" : "") +
+                          percentageChange.toFixed(2) + "%"
+                        : "Not Available"}
                 </td>
             </tr>
         `;
@@ -589,6 +660,7 @@ function renderPriceComparison() {
     tableHTML += `
             </tbody>
         </table>
+        </div>
     `;
 
     tableContainer.innerHTML = tableHTML;
