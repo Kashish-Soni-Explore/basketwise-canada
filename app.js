@@ -1397,3 +1397,63 @@ if (rankingButton) {
 }
 
 
+
+
+
+// STEP 9.1.2 - CONNECT EXPLORE CATEGORY CARDS
+
+function selectCategory(category) {
+    const categoryFilter = document.getElementById("categoryFilter");
+    const productSection = document.getElementById("products");
+
+    if (!categoryFilter || !productSection) {
+        return;
+    }
+
+    // Update the existing category dropdown
+    categoryFilter.value = category;
+
+    // Refresh the product list
+    renderProducts();
+
+    // Scroll visitors to the filtered products
+    productSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// Connect each category card
+const categoryCards = [
+    {
+        id: "categoryGroceries",
+        category: "Groceries"
+    },
+    {
+        id: "categoryHousehold",
+        category: "Household"
+    },
+    {
+        id: "categoryPersonalCare",
+        category: "Personal Care"
+    }
+];
+
+categoryCards.forEach(item => {
+    const card = document.getElementById(item.id);
+
+    if (card) {
+        // Mouse click
+        card.addEventListener("click", () => {
+            selectCategory(item.category);
+        });
+
+        // Keyboard accessibility
+        card.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                selectCategory(item.category);
+            }
+        });
+    }
+});
