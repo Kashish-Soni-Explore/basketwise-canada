@@ -687,3 +687,180 @@ footer {
         max-width: 100%;
     }
 }
+
+
+
+
+/* =====================================
+   STEP 7.3.2 - PRODUCT COMPARISON DESIGN
+===================================== */
+
+/* Main comparison section */
+#priceComparison {
+    background: #ffffff;
+    border: 1px solid #e5ebe7;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(23, 61, 44, 0.05);
+    margin-top: 35px;
+    margin-bottom: 45px;
+    padding: 40px;
+}
+
+/* Comparison heading */
+#priceComparison h2 {
+    color: #176b43;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+/* Comparison description */
+#priceComparison > p {
+    color: #718078;
+    line-height: 1.7;
+}
+
+/* Comparison controls */
+#priceComparison .comparison-controls {
+    background: #f8faf9;
+    border: 1px solid #e5ebe7;
+    border-radius: 12px;
+    padding: 25px;
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+/* Dropdown labels */
+#priceComparison .comparison-controls label {
+    color: #34443a;
+    font-weight: 600;
+}
+
+/* Comparison dropdowns */
+#priceComparison .comparison-controls select {
+    background: #ffffff;
+    border: 1px solid #d5ded8;
+    border-radius: 8px;
+    padding: 13px;
+    width: 100%;
+    font-size: 15px;
+}
+
+/* Compare button */
+#compareBtn {
+    background: #176b43;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 15px 22px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#compareBtn:hover {
+    background: #105535;
+}
+
+/* Comparison chart container */
+#priceComparison .chart-container {
+    background: #f8faf9;
+    border: 1px solid #e5ebe7;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 30px 0;
+    min-height: 380px;
+}
+
+/* Comparison chart canvas */
+#priceComparison .chart-container canvas {
+    max-width: 100%;
+}
+
+/* Comparison summary */
+#compareSummary {
+    background: #f1f7f3;
+    border-left: 4px solid #176b43;
+    border-radius: 6px;
+    padding: 16px;
+    margin: 20px 0;
+    color: #34443a;
+    line-height: 1.7;
+}
+
+/* Comparison history table */
+#compareTableContainer {
+    margin-top: 35px;
+    text-align: left;
+}
+
+#compareTableContainer h3 {
+    color: #176b43;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+#compareTableContainer .comparison-table-wrapper {
+    border: 1px solid #e5ebe7;
+    border-radius: 10px;
+    overflow-x: auto;
+    background: #ffffff;
+}
+
+#compareTableContainer table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+#compareTableContainer th {
+    background: #176b43;
+    color: #ffffff;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+#compareTableContainer td {
+    padding: 14px;
+    border-bottom: 1px solid #edf1ed;
+    color: #34443a;
+    white-space: nowrap;
+}
+
+#compareTableContainer tbody tr:nth-child(even) {
+    background: #f5f8f6;
+}
+
+#compareTableContainer tbody tr:hover {
+    background: #eaf3ed;
+}
+
+/* Mobile comparison design */
+@media (max-width: 700px) {
+    #priceComparison {
+        width: calc(100% - 24px);
+        padding: 22px 14px;
+        margin-top: 25px;
+    }
+
+    #priceComparison h2 {
+        font-size: 25px;
+    }
+
+    #priceComparison .comparison-controls {
+        padding: 16px;
+    }
+
+    #priceComparison .chart-container {
+        min-height: 300px;
+        padding: 12px;
+    }
+
+    #compareBtn {
+        width: 100%;
+    }
+
+    #compareTableContainer h3 {
+        font-size: 19px;
+    }
+}
