@@ -1539,3 +1539,132 @@ nav a {
         font-size: 22px;
     }
 }
+
+
+
+
+/* =====================================
+   STEP 8.3.5 - REGIONAL PRICE RANKINGS
+===================================== */
+
+#regionalRankings {
+    margin-top: 35px;
+    margin-bottom: 35px;
+}
+
+#regionalRankings .ranking-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+    align-items: end;
+}
+
+#regionalRankings select {
+    width: 100%;
+    min-width: 0;
+}
+
+#regionalRankings button {
+    margin-top: 10px;
+}
+
+#regionalRankings .ranking-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+#regionalRankings .ranking-card {
+    min-width: 0;
+    padding: 20px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+#regionalRankings .ranking-card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+#regionalRankings .ranking-card p {
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+
+#regionalRankings .ranking-chart-container {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    margin-top: 25px;
+    margin-bottom: 30px;
+}
+
+#regionalRankings .ranking-table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+#regionalRankings table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#regionalRankings th,
+#regionalRankings td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+#regionalRankings th {
+    font-weight: 600;
+    background: #f3f4f6;
+}
+
+#regionalRankings tbody tr:hover {
+    background: #f9fafb;
+}
+
+/* Tablet layout */
+@media (max-width: 900px) {
+    #regionalRankings .ranking-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #regionalRankings .ranking-chart-container {
+        height: 380px;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    #regionalRankings .ranking-controls {
+        grid-template-columns: 1fr;
+    }
+
+    #regionalRankings .ranking-summary {
+        grid-template-columns: 1fr;
+    }
+
+    #regionalRankings .ranking-card {
+        padding: 16px;
+    }
+
+    #regionalRankings .ranking-chart-container {
+        height: 350px;
+    }
+
+    #regionalRankings th,
+    #regionalRankings td {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
