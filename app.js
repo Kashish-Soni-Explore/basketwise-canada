@@ -4,6 +4,8 @@ let allProducts = [];
 
 let historyChartInstance = null;
 
+let rankingChartInstance = null;
+
 const searchInput = document.getElementById("productSearch");
 const searchButton = document.getElementById("searchButton");
 const categoryFilter = document.getElementById("categoryFilter");
@@ -562,6 +564,56 @@ function renderRegionalRankings() {
         tableBody.appendChild(tableRow);
     });
 
+
+    // Create the regional ranking chart
+    const rankingCanvas = document.getElementById("rankingChart");
+
+    if (rankingChartInstance) {
+        rankingChartInstance.destroy();
+    }
+
+    rankingChartInstance = new Chart(rankingCanvas, {
+        type: "bar",
+        data: {
+            labels: availableRows.map(row => row.GEO),
+            datasets: [{
+                label: "Average Price (CAD)",
+                data: availableRows.map(row => Number(row.VALUE))
+            }]
+        },
+        options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                title: {
+                    display: true,
+                    text: "Regional Price Ranking"
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return currency(context.parsed.x);
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return "$" + value;
+                        }
+                    }
+                }
+            }
+        }
+    });
+    
     status.textContent =
         `Regional rankings completed for ${product} in ${formatMonth(month)}.`;
 }
