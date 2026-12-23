@@ -182,7 +182,7 @@ function renderProducts() {
         );
     });
 
-    const displayProducts = filtered.slice(0, 50);
+    const displayProducts = filtered;
 
     if (displayProducts.length === 0) {
 
