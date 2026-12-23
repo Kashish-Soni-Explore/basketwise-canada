@@ -963,3 +963,125 @@ footer {
         font-size: 12px;
     }
 }
+
+
+
+
+
+/* =====================================
+   STEP 7.4.1 - RESPONSIVE NAVIGATION
+===================================== */
+
+/* Prevent horizontal overflow */
+html,
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* Navigation layout */
+.navbar {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    margin-left: 0;
+}
+
+/* Search box responsive layout */
+.search-box {
+    width: 100%;
+    max-width: 550px;
+}
+
+/* Tablet layout */
+@media (max-width: 900px) {
+    .navbar {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .hero {
+        padding: 70px 20px;
+    }
+
+    .categories,
+    .product-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+    /* Navigation */
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+        padding: 18px 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 16px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    /* Hero section */
+    .hero {
+        padding: 55px 18px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    /* Search box */
+    .search-box {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .search-box input,
+    .search-box button {
+        width: 100%;
+    }
+
+    /* Category cards */
+    .category-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .category-card {
+        width: 100%;
+    }
+
+    /* About section */
+    .about {
+        padding: 40px 20px;
+    }
+
+    /* Footer */
+    footer {
+        padding: 20px 12px;
+        font-size: 13px;
+    }
+}
