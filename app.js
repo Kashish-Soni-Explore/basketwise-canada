@@ -333,6 +333,275 @@ function populateComparisonFilters() {
     console.log("Comparison locations loaded:", locations.length);
 }
 
+
+
+function renderPriceComparison() {
+
+    const product1 = document.getElementById("compareProduct1").value;
+    const product2 = document.getElementById("compareProduct2").value;
+    const product3 = document.getElementById("compareProduct3").value;
+    const geo = document.getElementById("compareGeo").value;
+
+    const status = document.getElementById("compareStatus");
+    const summary = document.getElementById("compareSummary");
+    const tableContainer = document.getElementById("compareTableContainer");
+
+    const selectedProducts = [...new Set(
+        [product1, product2, product3].filter(Boolean)
+    )];
+
+    if (selectedProducts.length < 2) {
+        status.textContent = "Please select at least two different products.";
+        return;
+    }
+
+    if (!geo) {
+        status.textContent = "Please select a location.";
+        return;
+    }
+
+    // Convert Statistics Canada month values into dates
+    function parseComparisonMonth(value) {
+
+        const text = String(value || "").trim();
+
+        let match = text.match(/^(\d{4})[-/](\d{1,2})/);
+
+        if (match) {
+            return new Date(
+                Number(match[1]),
+                Number(match[2]) - 1,
+                1
+            );
+        }
+
+        match = text.match(/^([A-Za-z]{3})[-\s/](\d{2,4})$/);
+
+        if (match) {
+            let year = Number(match[2]);
+
+            if (year < 100) {
+                year += 2000;
+            }
+
+            return new Date(
+                Date.parse(match[1] + " 1, " + year)
+            );
+        }
+
+        const fallback = new Date(text);
+
+        return isNaN(fallback) ? null : fallback;
+    }
+
+    const monthKey = date => {
+        return date.getFullYear() + "-" +
+            String(date.getMonth() + 1).padStart(2, "0");
+    };
+
+    const monthLabel = date => {
+        return date.toLocaleDateString("en-CA", {
+            month: "short",
+            year: "numeric"
+        });
+    };
+
+    const productData = {};
+    const allMonths = new Set();
+
+    selectedProducts.forEach(product => {
+
+        const rows = allProducts
+            .filter(row =>
+                row.Products === product &&
+                row.GEO === geo
+            )
+            .map(row => ({
+                row,
+                date: parseComparisonMonth(row.REF_DATE)
+            }))
+            .filter(item => item.date !== null)
+            .sort((a, b) => a.date - b.date);
+
+        productData[product] = rows;
+
+        rows.forEach(item => {
+            allMonths.add(monthKey(item.date));
+        });
+
+    });
+
+    const months = [...allMonths].sort();
+
+    if (months.length === 0) {
+        status.textContent = "No historical records found.";
+        return;
+    }
+
+    const labels = months.map(key => {
+        const [year, month] = key.split("-").map(Number);
+        return monthLabel(new Date(year, month - 1, 1));
+    });
+
+    // Prepare historical chart datasets
+    const colors = [
+        "#2563eb",
+        "#16a34a",
+        "#ea580c"
+    ];
+
+    const datasets = selectedProducts.map((product, index) => {
+
+        const priceMap = new Map();
+
+        productData[product].forEach(item => {
+
+            const row = item.row;
+
+            const available =
+                row.PRICE_STATUS === "Available" &&
+                row.VALUE !== "" &&
+                row.VALUE !== null &&
+                Number.isFinite(Number(row.VALUE));
+
+            priceMap.set(
+                monthKey(item.date),
+                available ? Number(row.VALUE) : null
+            );
+
+        });
+
+        return {
+            label: product,
+            data: months.map(month =>
+                priceMap.has(month) ? priceMap.get(month) : null
+            ),
+            borderColor: colors[index],
+            backgroundColor: colors[index],
+            borderWidth: 2,
+            tension: 0.25,
+            spanGaps: false
+        };
+
+    });
+
+    // Create or update the comparison chart
+    const canvas = document.getElementById("priceComparisonChart");
+
+    if (typeof Chart === "undefined") {
+        status.textContent = "Chart.js could not be loaded.";
+        return;
+    }
+
+    if (window.priceComparisonChartInstance) {
+        window.priceComparisonChartInstance.destroy();
+    }
+
+    window.priceComparisonChartInstance = new Chart(canvas, {
+        type: "line",
+
+        data: {
+            labels: labels,
+            datasets: datasets
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            interaction: {
+                mode: "index",
+                intersect: false
+            },
+
+            plugins: {
+                legend: {
+                    display: true,
+                    position: "top"
+                },
+
+                title: {
+                    display: true,
+                    text: "Historical Product Price Comparison"
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: false,
+                    title: {
+                        display: true,
+                        text: "Price (CAD)"
+                    }
+                },
+
+                x: {
+                    title: {
+                        display: true,
+                        text: "Month"
+                    }
+                }
+            }
+        }
+    });
+
+    // Build latest available price table
+    let tableHTML = `
+        <h3>Latest Available Prices</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Latest Month</th>
+                    <th>Latest Price</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    selectedProducts.forEach(product => {
+
+        const availableRows = productData[product].filter(item =>
+            item.row.PRICE_STATUS === "Available" &&
+            item.row.VALUE !== "" &&
+            item.row.VALUE !== null &&
+            Number.isFinite(Number(item.row.VALUE))
+        );
+
+        const latest = availableRows[availableRows.length - 1];
+
+        tableHTML += `
+            <tr>
+                <td>${escapeHTML(product)}</td>
+                <td>${latest ? monthLabel(latest.date) : "Not Available"}</td>
+                <td>${latest
+                    ? Number(latest.row.VALUE).toLocaleString("en-CA", {
+                        style: "currency",
+                        currency: "CAD"
+                    })
+                    : "Not Available"}
+                </td>
+            </tr>
+        `;
+
+    });
+
+    tableHTML += `
+            </tbody>
+        </table>
+    `;
+
+    tableContainer.innerHTML = tableHTML;
+
+    status.textContent =
+        "Comparison generated successfully for " + geo + ".";
+
+    summary.textContent =
+        "Comparing " + selectedProducts.length +
+        " products across " + months.length + " months.";
+}
+
+
 function renderTrendChart() {
     if (!trendProductFilter || !trendProductFilter.value) {
         return;
@@ -452,3 +721,9 @@ provinceFilter.addEventListener(
     "change",
     renderTrendChart
 );
+
+
+
+document.getElementById("compareBtn")
+    .addEventListener("click", renderPriceComparison);
+
