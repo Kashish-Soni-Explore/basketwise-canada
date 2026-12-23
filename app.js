@@ -407,7 +407,7 @@ function renderPriceInsights() {
             String(row.PRICE_STATUS).trim().toLowerCase() === "available" &&
             String(row.VALUE).trim() !== "" &&
             Number.isFinite(Number(row.VALUE)) &&
-            Number.isFinite(dateValue(row.REF_DATE).getTime())
+            Number.isFinite(dateValue(row.REF_DATE))
         )
         .sort((a, b) =>
             dateValue(a.REF_DATE) - dateValue(b.REF_DATE)
