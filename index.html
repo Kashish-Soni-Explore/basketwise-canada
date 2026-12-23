@@ -269,6 +269,93 @@
 </section>
 
 
+<!-- REGIONAL PRICE RANKINGS -->
+<section id="regionalRankings">
+
+    <h2>Regional Price Rankings</h2>
+
+    <p class="section-description">
+        Compare the price of the same product across Canadian
+        locations for a selected month.
+    </p>
+
+    <div class="ranking-controls">
+
+        <div>
+            <label for="rankingProduct">Select Product</label>
+            <select id="rankingProduct">
+                <option value="">Select a product</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="rankingMonth">Select Month</label>
+            <select id="rankingMonth">
+                <option value="">Select a month</option>
+            </select>
+        </div>
+
+        <button id="rankingBtn" type="button">
+            Rank Locations
+        </button>
+
+    </div>
+
+    <p id="rankingStatus">
+        Select a product and month to compare locations.
+    </p>
+
+    <div class="ranking-summary">
+
+        <div class="ranking-card">
+            <h3>Lowest Price Location</h3>
+            <p id="rankingLowest">—</p>
+        </div>
+
+        <div class="ranking-card">
+            <h3>Highest Price Location</h3>
+            <p id="rankingHighest">—</p>
+        </div>
+
+        <div class="ranking-card">
+            <h3>Locations Compared</h3>
+            <p id="rankingCount">—</p>
+        </div>
+
+    </div>
+
+    <div class="ranking-chart-container">
+        <canvas id="rankingChart"></canvas>
+    </div>
+
+    <div class="ranking-table-container">
+        <table id="rankingTable">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Location</th>
+                    <th>Price (CAD)</th>
+                </tr>
+            </thead>
+
+            <tbody id="rankingTableBody">
+                <tr>
+                    <td colspan="3">
+                        Select a product and month to see rankings.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p class="data-note">
+        Rankings use available Statistics Canada price observations
+        for the selected product and month. Locations with unavailable
+        prices are excluded. These are not live supermarket prices.
+    </p>
+
+</section>
+
         
         <!-- PRODUCT PRICE COMPARISON -->
 <section id="priceComparison">
