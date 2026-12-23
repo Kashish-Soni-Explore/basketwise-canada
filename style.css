@@ -1085,3 +1085,115 @@ nav a {
         font-size: 13px;
     }
 }
+
+
+
+
+/* =====================================
+   STEP 7.4.2 - RESPONSIVE DATA SECTIONS
+===================================== */
+
+/* Responsive product filters */
+@media (max-width: 700px) {
+
+    #products .filters {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    #products .filters select {
+        width: 100%;
+        min-height: 46px;
+        font-size: 14px;
+    }
+
+    /* Monthly trend chart */
+    #products .chart-container {
+        width: 100%;
+        padding: 14px;
+        overflow: hidden;
+    }
+
+    #products .chart-area {
+        width: 100%;
+        height: 280px;
+    }
+
+    #priceTrendChart {
+        max-width: 100%;
+    }
+
+    /* Product comparison section */
+    #priceComparison {
+        width: calc(100% - 24px);
+        margin-left: auto;
+        margin-right: auto;
+        padding: 20px 14px;
+        overflow: hidden;
+    }
+
+    /* Comparison dropdowns */
+    #priceComparison .comparison-controls {
+        width: 100%;
+        padding: 15px;
+    }
+
+    #priceComparison .comparison-controls select {
+        width: 100%;
+        min-height: 46px;
+        font-size: 14px;
+    }
+
+    /* Comparison chart */
+    #priceComparison .chart-container {
+        width: 100%;
+        min-height: 300px;
+        padding: 12px;
+        overflow: hidden;
+    }
+
+    #priceComparisonChart {
+        max-width: 100%;
+    }
+
+    /* Comparison table scrolling */
+    #compareTableContainer {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    #compareTableContainer .comparison-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Main product table scrolling */
+    #products .table-container {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* Smaller mobile phones */
+@media (max-width: 400px) {
+
+    #products .chart-area {
+        height: 240px;
+    }
+
+    #priceComparison .chart-container {
+        min-height: 260px;
+    }
+
+    #priceComparison h2 {
+        font-size: 22px;
+    }
+
+    #products .filters select {
+        font-size: 13px;
+    }
+}
