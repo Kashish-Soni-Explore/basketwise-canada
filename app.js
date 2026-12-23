@@ -147,6 +147,7 @@ Papa.parse(csvFile, {
         populateComparisonFilters();
         populateInsightFilters();
         populateHistoryFilters();
+        populateRankingFilters();
     },
 
     error: function(error) {
@@ -415,6 +416,52 @@ function populateHistoryFilters() {
         geoSelect.appendChild(option);
     });
 }
+
+
+
+function populateRankingFilters() {
+    const productSelect = document.getElementById("rankingProduct");
+    const monthSelect = document.getElementById("rankingMonth");
+
+    if (!productSelect || !monthSelect) return;
+
+    // Populate products
+    const products = [...new Set(
+        allProducts
+            .map(row => row.Products)
+            .filter(product => product && product.trim() !== "")
+    )].sort((a, b) => a.localeCompare(b));
+
+    productSelect.innerHTML =
+        '<option value="">Select a product</option>';
+
+    products.forEach(product => {
+        const option = document.createElement("option");
+        option.value = product;
+        option.textContent = product;
+        productSelect.appendChild(option);
+    });
+
+    // Populate available months
+    const months = [...new Set(
+        allProducts
+            .map(row => row.REF_DATE)
+            .filter(month => month && month.trim() !== "")
+    )];
+
+    months.sort((a, b) => dateValue(a) - dateValue(b));
+
+    monthSelect.innerHTML =
+        '<option value="">Select a month</option>';
+
+    months.forEach(month => {
+        const option = document.createElement("option");
+        option.value = month;
+        option.textContent = formatMonth(month);
+        monthSelect.appendChild(option);
+    });
+}
+
 
 
 
