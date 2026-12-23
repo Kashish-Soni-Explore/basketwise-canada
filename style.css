@@ -618,3 +618,72 @@ footer {
     background: #173d2c;
     color: #ffffff;
 }
+
+
+
+
+/* =====================================
+   STEP 7.3.1 - MONTHLY TREND CHART DESIGN
+===================================== */
+
+/* Monthly trend chart container */
+#products .chart-container {
+    background: #ffffff;
+    border: 1px solid #e3ebe5;
+    border-radius: 14px;
+    padding: 28px;
+    margin: 35px 0;
+    box-shadow: 0 4px 16px rgba(23, 61, 44, 0.05);
+}
+
+/* Chart heading */
+#products .chart-container h3 {
+    color: #176b43;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+/* Chart description */
+#products .chart-container p {
+    color: #718078;
+    margin-bottom: 12px;
+}
+
+/* Product selection dropdown */
+#trendProductFilter {
+    width: 100%;
+    max-width: 450px;
+    padding: 13px;
+    margin: 15px 0 22px;
+    border: 1px solid #d5ded8;
+    border-radius: 8px;
+    background: #f9fbf9;
+    font-size: 15px;
+}
+
+/* Chart drawing area */
+#products .chart-area {
+    position: relative;
+    width: 100%;
+    height: 380px;
+}
+
+/* Mobile chart design */
+@media (max-width: 700px) {
+    #products .chart-container {
+        padding: 16px;
+        margin: 25px 0;
+    }
+
+    #products .chart-container h3 {
+        font-size: 19px;
+    }
+
+    #products .chart-area {
+        height: 280px;
+    }
+
+    #trendProductFilter {
+        max-width: 100%;
+    }
+}
