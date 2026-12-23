@@ -195,6 +195,79 @@
         </section>
 
 
+<!-- HISTORICAL PRICE ANALYSIS -->
+<section id="historicalAnalysis">
+
+    <h2>Historical Price Analysis</h2>
+
+    <p class="section-description">
+        Explore long-term product price patterns using
+        historical Statistics Canada data.
+    </p>
+
+    <div class="history-controls">
+
+        <div>
+            <label for="historyProduct">Select Product</label>
+            <select id="historyProduct">
+                <option value="">Select a product</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="historyGeo">Select Location</label>
+            <select id="historyGeo">
+                <option value="">Select a location</option>
+            </select>
+        </div>
+
+        <button id="historyBtn" type="button">
+            Analyze Historical Prices
+        </button>
+
+    </div>
+
+    <p id="historyStatus">
+        Select a product and location to analyze historical prices.
+    </p>
+
+    <div class="history-grid">
+
+        <div class="history-card">
+            <h3>Lowest Recorded Price</h3>
+            <p id="historyLowest">—</p>
+        </div>
+
+        <div class="history-card">
+            <h3>Highest Recorded Price</h3>
+            <p id="historyHighest">—</p>
+        </div>
+
+        <div class="history-card">
+            <h3>Average Recorded Price</h3>
+            <p id="historyAverage">—</p>
+        </div>
+
+        <div class="history-card">
+            <h3>Available Observations</h3>
+            <p id="historyCount">—</p>
+        </div>
+
+    </div>
+
+    <div class="history-chart-container">
+        <canvas id="historyChart"></canvas>
+    </div>
+
+    <div id="historyExplanation"></div>
+
+    <p class="data-note">
+        Analysis uses available historical observations from
+        Statistics Canada. It does not represent live supermarket prices.
+    </p>
+
+</section>
+
 
         
         <!-- PRODUCT PRICE COMPARISON -->
