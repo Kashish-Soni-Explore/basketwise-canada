@@ -2,6 +2,8 @@ const csvFile = "BasketWise_Canada_validated.csv";
 
 let allProducts = [];
 
+let historyChartInstance = null;
+
 const searchInput = document.getElementById("productSearch");
 const searchButton = document.getElementById("searchButton");
 const categoryFilter = document.getElementById("categoryFilter");
@@ -413,6 +415,184 @@ function populateHistoryFilters() {
         geoSelect.appendChild(option);
     });
 }
+
+
+
+function renderHistoricalAnalysis() {
+    const product = document.getElementById("historyProduct").value;
+    const geo = document.getElementById("historyGeo").value;
+
+    const status = document.getElementById("historyStatus");
+    const lowestOutput = document.getElementById("historyLowest");
+    const highestOutput = document.getElementById("historyHighest");
+    const averageOutput = document.getElementById("historyAverage");
+    const countOutput = document.getElementById("historyCount");
+    const explanation = document.getElementById("historyExplanation");
+
+    const currency = value => new Intl.NumberFormat("en-CA", {
+        style: "currency",
+        currency: "CAD"
+    }).format(value);
+
+    function clearHistoryChart() {
+        if (historyChartInstance) {
+            historyChartInstance.destroy();
+            historyChartInstance = null;
+        }
+    }
+
+    if (!product || !geo) {
+        status.textContent = "Please select both a product and a location.";
+        return;
+    }
+
+    const matchingRows = allProducts.filter(row =>
+        row.Products === product &&
+        row.GEO === geo &&
+        Number.isFinite(dateValue(row.REF_DATE))
+    );
+
+    matchingRows.sort((a, b) =>
+        dateValue(a.REF_DATE) - dateValue(b.REF_DATE)
+    );
+
+    const availableRows = matchingRows.filter(row => {
+        const priceStatus = String(row.PRICE_STATUS || "")
+            .trim()
+            .toLowerCase();
+
+        const rawValue = String(row.VALUE ?? "").trim();
+        const price = Number(rawValue);
+
+        return priceStatus === "available" &&
+            rawValue !== "" &&
+            Number.isFinite(price);
+    });
+
+    if (availableRows.length === 0) {
+        lowestOutput.textContent = "Not Available";
+        highestOutput.textContent = "Not Available";
+        averageOutput.textContent = "Not Available";
+        countOutput.textContent = "0";
+        explanation.textContent = "No available historical price observations were found for this selection.";
+
+        status.textContent = "No available historical prices found.";
+        clearHistoryChart();
+        return;
+    }
+
+    const prices = availableRows.map(row => Number(row.VALUE));
+
+    const lowestPrice = Math.min(...prices);
+    const highestPrice = Math.max(...prices);
+    const averagePrice = prices.reduce((total, price) => total + price, 0) / prices.length;
+
+    const lowestRow = availableRows.find(row => Number(row.VALUE) === lowestPrice);
+    const highestRow = availableRows.find(row => Number(row.VALUE) === highestPrice);
+
+    lowestOutput.textContent = currency(lowestPrice);
+    highestOutput.textContent = currency(highestPrice);
+    averageOutput.textContent = currency(averagePrice);
+    countOutput.textContent = prices.length.toLocaleString("en-CA");
+
+    explanation.textContent =
+        `The lowest recorded price was ${currency(lowestPrice)} in ${formatMonth(lowestRow.REF_DATE)}. ` +
+        `The highest recorded price was ${currency(highestPrice)} in ${formatMonth(highestRow.REF_DATE)}. ` +
+        `The average is calculated using ${prices.length} available price observations.`;
+
+    status.textContent =
+        `Historical analysis completed for ${product} in ${geo}.`;
+
+    const labels = matchingRows.map(row => formatMonth(row.REF_DATE));
+
+    const chartPrices = matchingRows.map(row => {
+        const priceStatus = String(row.PRICE_STATUS || "")
+            .trim()
+            .toLowerCase();
+
+        const rawValue = String(row.VALUE ?? "").trim();
+        const price = Number(rawValue);
+
+        if (
+            priceStatus === "available" &&
+            rawValue !== "" &&
+            Number.isFinite(price)
+        ) {
+            return price;
+        }
+
+        return null;
+    });
+
+    clearHistoryChart();
+
+    const canvas = document.getElementById("historyChart");
+
+    historyChartInstance = new Chart(canvas, {
+        type: "line",
+
+        data: {
+            labels: labels,
+
+            datasets: [{
+                label: `${product} average price (CAD)`,
+                data: chartPrices,
+                borderWidth: 2,
+                tension: 0.25,
+                pointRadius: 2,
+                pointHoverRadius: 5,
+                spanGaps: false
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            interaction: {
+                intersect: false,
+                mode: "index"
+            },
+
+            plugins: {
+                legend: {
+                    display: true
+                },
+
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            if (context.parsed.y === null) {
+                                return "Not Available";
+                            }
+
+                            return `Price: ${currency(context.parsed.y)}`;
+                        }
+                    }
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: false,
+
+                    ticks: {
+                        callback: function(value) {
+                            return currency(value);
+                        }
+                    }
+                },
+
+                x: {
+                    ticks: {
+                        maxTicksLimit: 12
+                    }
+                }
+            }
+        }
+    });
+}
+
 
 
 function renderPriceInsights() {
@@ -998,3 +1178,14 @@ const insightButton = document.getElementById("insightBtn");
 if (insightButton) {
     insightButton.addEventListener("click", renderPriceInsights);
 }
+
+const historyButton = document.getElementById("historyBtn");
+
+if (historyButton) {
+    historyButton.addEventListener("click", renderHistoricalAnalysis);
+}
+
+
+
+
+
