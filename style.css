@@ -439,3 +439,97 @@ tr:hover {
         width: 100%;
     }
 }
+
+
+
+
+
+/* =====================================
+   STEP 7.2 - COLORS AND TYPOGRAPHY
+===================================== */
+
+/* Global typography */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #26332b;
+    line-height: 1.6;
+}
+
+/* Main headings */
+h1, h2, h3 {
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+/* Navigation */
+.navbar {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+nav a {
+    color: #34443a;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #176b43;
+}
+
+/* Hero heading */
+.hero h1 {
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.2;
+}
+
+/* Section headings */
+.categories h2,
+.product-section h2,
+#priceComparison h2,
+.about h2 {
+    color: #176b43;
+    margin-bottom: 18px;
+}
+
+/* Paragraph readability */
+.section-description,
+#priceComparison > p,
+.about p {
+    color: #647168;
+    line-height: 1.7;
+}
+
+/* Category cards */
+.category-card {
+    border: 1px solid #edf1ed;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.category-card p {
+    color: #647168;
+}
+
+/* Consistent button typography */
+button {
+    font-family: inherit;
+    transition: background-color 0.2s ease;
+}
+
+/* Mobile typography */
+@media (max-width: 700px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .categories h2,
+    .product-section h2,
+    #priceComparison h2,
+    .about h2 {
+        font-size: 25px;
+    }
+}
