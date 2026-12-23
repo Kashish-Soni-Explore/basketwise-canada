@@ -144,6 +144,7 @@ Papa.parse(csvFile, {
         populateTrendProducts();
         populateComparisonFilters();
         populateInsightFilters();
+        populateHistoryFilters();
     },
 
     error: function(error) {
@@ -375,6 +376,43 @@ function populateInsightFilters() {
 }
 
 
+
+function populateHistoryFilters() {
+    const productSelect = document.getElementById("historyProduct");
+    const geoSelect = document.getElementById("historyGeo");
+
+    if (!productSelect || !geoSelect) return;
+
+    const products = [...new Set(
+        allProducts
+            .map(row => row.Products)
+            .filter(product => product && product.trim() !== "")
+    )].sort((a, b) => a.localeCompare(b));
+
+    productSelect.innerHTML = '<option value="">Select a product</option>';
+
+    products.forEach(product => {
+        const option = document.createElement("option");
+        option.value = product;
+        option.textContent = product;
+        productSelect.appendChild(option);
+    });
+
+    const locations = [...new Set(
+        allProducts
+            .map(row => row.GEO)
+            .filter(location => location && location.trim() !== "")
+    )].sort((a, b) => a.localeCompare(b));
+
+    geoSelect.innerHTML = '<option value="">Select a location</option>';
+
+    locations.forEach(location => {
+        const option = document.createElement("option");
+        option.value = location;
+        option.textContent = location;
+        geoSelect.appendChild(option);
+    });
+}
 
 
 function renderPriceInsights() {
