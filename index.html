@@ -1,39 +1,75 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BasketWise Canada | Compare Grocery Prices</title>
     <link rel="stylesheet" href="style.css">
-    <title>BasketWise Canada | Compare Prices</title>
-    <meta name="description" content="Compare Canadian product prices and explore historical price trends with BasketWise Canada.">
 </head>
+
 <body>
 
-    <header>
-        <h1>BasketWise Canada</h1>
-        <p>Compare prices. Shop smarter. Save more.</p>
+    <header class="navbar">
+        <div class="logo">BasketWise <span>Canada</span></div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">About</a>
+        </nav>
     </header>
 
     <main>
-        <section>
-            <h2>Welcome to BasketWise Canada</h2>
-            <p>Your Canadian product price comparison platform.</p>
+        <section class="hero">
+            <h1>Shop Smarter. Save More.</h1>
+
+            <p>
+                Compare grocery and household product prices
+                across Canada.
+            </p>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    placeholder="Search products..."
+                >
+                <button type="button">Search</button>
+            </div>
         </section>
 
-        <section>
-            <h2>Find a Product</h2>
-            <input type="text" placeholder="Search for a product...">
-            <button type="button">Search</button>
+        <section class="categories" id="categories">
+            <h2>Explore Categories</h2>
+
+            <div class="category-container">
+                <div class="category-card">
+                    <h3>Groceries</h3>
+                    <p>Explore everyday food products.</p>
+                </div>
+
+                <div class="category-card">
+                    <h3>Household</h3>
+                    <p>Compare household essentials.</p>
+                </div>
+
+                <div class="category-card">
+                    <h3>Personal Care</h3>
+                    <p>Find everyday personal-care products.</p>
+                </div>
+            </div>
         </section>
 
-        <section>
-            <h2>Explore Prices Across Canada</h2>
-            <p>Compare product prices across provinces and territories.</p>
+        <section class="about" id="about">
+            <h2>About BasketWise Canada</h2>
+            <p>
+                Our goal is to help Canadians make informed
+                shopping decisions through accessible price data.
+            </p>
         </section>
     </main>
 
     <footer>
-        <p>© 2026 BasketWise Canada</p>
+        <p>© 2026 BasketWise Canada. All rights reserved.</p>
     </footer>
 
 </body>
