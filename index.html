@@ -149,6 +149,72 @@
 
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.5.3/papaparse.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+
+
+
+
+
+<!-- PRODUCT PRICE COMPARISON -->
+<section id="priceComparison">
+    <h2>Product Price Comparison</h2>
+
+    <p>
+        Compare grocery prices and discover
+        how prices have changed over time.
+    </p>
+
+    <div class="comparison-controls">
+
+        <label for="compareProduct1">
+            Select First Product
+        </label>
+        <select id="compareProduct1">
+            <option value="">Select a product</option>
+        </select>
+
+        <label for="compareProduct2">
+            Select Second Product
+        </label>
+        <select id="compareProduct2">
+            <option value="">Select a product</option>
+        </select>
+
+        <label for="compareProduct3">
+            Select Third Product (Optional)
+        </label>
+        <select id="compareProduct3">
+            <option value="">Select a product</option>
+        </select>
+
+        <label for="compareGeo">
+            Select Location
+        </label>
+        <select id="compareGeo">
+            <option value="">Select a location</option>
+        </select>
+
+        <button id="compareBtn" type="button">
+            Compare Prices
+        </button>
+
+    </div>
+
+    <p id="compareStatus"></p>
+
+    <div id="compareSummary"></div>
+
+    <div class="chart-container">
+        <canvas id="priceComparisonChart"></canvas>
+    </div>
+
+    <div id="compareTableContainer"></div>
+
+</section>
+<!-- END PRODUCT PRICE COMPARISON -->
+
+    
 <script src="app.js"></script>
     
 </body>
