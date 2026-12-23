@@ -90,6 +90,20 @@
 
     <p id="dataStatus">Loading product database...</p>
 
+    <div class="chart-container">
+    <h3>Monthly Price Trend</h3>
+
+    <p>Choose a product to view its historical average price.</p>
+
+    <select id="trendProductFilter">
+        <option value="">Select a product</option>
+    </select>
+
+    <div class="chart-area">
+        <canvas id="priceTrendChart"></canvas>
+    </div>
+</div>
+
     <div class="table-container">
 
         <table>
@@ -134,6 +148,7 @@
     </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.5.3/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="app.js"></script>
     
 </body>
