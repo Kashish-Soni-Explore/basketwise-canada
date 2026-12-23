@@ -864,3 +864,102 @@ footer {
         font-size: 19px;
     }
 }
+
+
+
+
+
+/* =====================================
+   STEP 7.3.3 - PRODUCT TABLE DESIGN
+===================================== */
+
+/* Main product table container */
+#products .table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #e5ebe7;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(23, 61, 44, 0.04);
+    margin-top: 25px;
+}
+
+/* Product table */
+#products table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+/* Product table headings */
+#products table th {
+    background: #176b43;
+    color: #ffffff;
+    padding: 17px 15px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Product table cells */
+#products table td {
+    padding: 15px;
+    border-bottom: 1px solid #edf1ed;
+    color: #34443a;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+/* Alternating product rows */
+#products table tbody tr:nth-child(even) {
+    background: #f7faf8;
+}
+
+/* Product row hover */
+#products table tbody tr:hover {
+    background: #eaf3ed;
+}
+
+/* Last row */
+#products table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Product data note */
+#products .data-note {
+    margin-top: 20px;
+    padding: 14px;
+    background: #f1f7f3;
+    border-radius: 8px;
+    color: #647168;
+    text-align: left;
+    line-height: 1.6;
+}
+
+/* Product section heading */
+#products > h2 {
+    margin-bottom: 12px;
+}
+
+/* Mobile product table */
+@media (max-width: 700px) {
+    #products .table-container {
+        border-radius: 8px;
+    }
+
+    #products table {
+        min-width: 700px;
+    }
+
+    #products table th,
+    #products table td {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    #products .data-note {
+        font-size: 12px;
+    }
+}
