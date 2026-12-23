@@ -142,6 +142,7 @@ Papa.parse(csvFile, {
 
         renderProducts();
         populateTrendProducts();
+        populateComparisonFilters();
     },
 
     error: function(error) {
@@ -274,6 +275,62 @@ function populateTrendProducts() {
         trendProductFilter.value = products[0];
         renderTrendChart();
     }
+}
+
+
+
+function populateComparisonFilters() {
+
+    const product1 = document.getElementById("compareProduct1");
+    const product2 = document.getElementById("compareProduct2");
+    const product3 = document.getElementById("compareProduct3");
+    const geoSelect = document.getElementById("compareGeo");
+
+    if (!product1 || !product2 || !product3 || !geoSelect) {
+        console.error("Price comparison dropdowns not found.");
+        return;
+    }
+
+    // Get unique product names
+    const products = [...new Set(
+        allProducts
+            .map(row => row.Products)
+            .filter(Boolean)
+    )].sort();
+
+    // Get unique geographical areas
+    const locations = [...new Set(
+        allProducts
+            .map(row => row.GEO)
+            .filter(Boolean)
+    )].sort();
+
+    // Populate product dropdowns
+    [product1, product2, product3].forEach(select => {
+
+        select.innerHTML = '<option value="">Select a product</option>';
+
+        products.forEach(product => {
+            const option = document.createElement("option");
+            option.value = product;
+            option.textContent = product;
+            select.appendChild(option);
+        });
+
+    });
+
+    // Populate geographical dropdown
+    geoSelect.innerHTML = '<option value="">Select a location</option>';
+
+    locations.forEach(location => {
+        const option = document.createElement("option");
+        option.value = location;
+        option.textContent = location;
+        geoSelect.appendChild(option);
+    });
+
+    console.log("Comparison products loaded:", products.length);
+    console.log("Comparison locations loaded:", locations.length);
 }
 
 function renderTrendChart() {
