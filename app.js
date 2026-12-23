@@ -464,6 +464,111 @@ function populateRankingFilters() {
 
 
 
+function renderRegionalRankings() {
+    const product = document.getElementById("rankingProduct").value;
+    const month = document.getElementById("rankingMonth").value;
+
+    const status = document.getElementById("rankingStatus");
+    const lowestOutput = document.getElementById("rankingLowest");
+    const highestOutput = document.getElementById("rankingHighest");
+    const countOutput = document.getElementById("rankingCount");
+    const tableBody = document.getElementById("rankingTableBody");
+
+    const currency = value => new Intl.NumberFormat("en-CA", {
+        style: "currency",
+        currency: "CAD"
+    }).format(value);
+
+    if (!product || !month) {
+        status.textContent = "Please select both a product and a month.";
+        return;
+    }
+
+    // Find matching product and month across all locations
+    const matchingRows = allProducts.filter(row =>
+        row.Products === product &&
+        row.REF_DATE === month
+    );
+
+    // Keep only valid available prices
+    const availableRows = matchingRows.filter(row => {
+        const priceStatus = String(row.PRICE_STATUS || "")
+            .trim()
+            .toLowerCase();
+
+        const rawValue = String(row.VALUE ?? "").trim();
+        const price = Number(rawValue);
+
+        return priceStatus === "available" &&
+            rawValue !== "" &&
+            Number.isFinite(price) &&
+            row.GEO &&
+            row.GEO.trim() !== "";
+    });
+
+    // Sort from lowest price to highest price
+    availableRows.sort((a, b) =>
+        Number(a.VALUE) - Number(b.VALUE)
+    );
+
+    // Handle no available prices
+    if (availableRows.length === 0) {
+        lowestOutput.textContent = "Not Available";
+        highestOutput.textContent = "Not Available";
+        countOutput.textContent = "0";
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="3">No available prices found for this selection.</td>
+            </tr>
+        `;
+
+        status.textContent = "No available regional prices found.";
+        return;
+    }
+
+    // Identify lowest and highest locations
+    const lowest = availableRows[0];
+    const highest = availableRows[availableRows.length - 1];
+
+    lowestOutput.textContent =
+        `${lowest.GEO} – ${currency(Number(lowest.VALUE))}`;
+
+    highestOutput.textContent =
+        `${highest.GEO} – ${currency(Number(highest.VALUE))}`;
+
+    countOutput.textContent =
+        availableRows.length.toLocaleString("en-CA");
+
+    // Build ranking table
+    tableBody.innerHTML = "";
+
+    availableRows.forEach((row, index) => {
+        const tableRow = document.createElement("tr");
+
+        const rankCell = document.createElement("td");
+        rankCell.textContent = index + 1;
+
+        const locationCell = document.createElement("td");
+        locationCell.textContent = row.GEO;
+
+        const priceCell = document.createElement("td");
+        priceCell.textContent = currency(Number(row.VALUE));
+
+        tableRow.appendChild(rankCell);
+        tableRow.appendChild(locationCell);
+        tableRow.appendChild(priceCell);
+
+        tableBody.appendChild(tableRow);
+    });
+
+    status.textContent =
+        `Regional rankings completed for ${product} in ${formatMonth(month)}.`;
+}
+
+
+
+
 
 function renderHistoricalAnalysis() {
     const product = document.getElementById("historyProduct").value;
@@ -1233,6 +1338,10 @@ if (historyButton) {
 }
 
 
+const rankingButton = document.getElementById("rankingBtn");
 
+if (rankingButton) {
+    rankingButton.addEventListener("click", renderRegionalRankings);
+}
 
 
