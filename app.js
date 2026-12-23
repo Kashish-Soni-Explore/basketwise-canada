@@ -141,6 +141,7 @@ Papa.parse(csvFile, {
             " records.";
 
         renderProducts();
+        populateTrendProducts();
     },
 
     error: function(error) {
@@ -242,7 +243,6 @@ searchButton.addEventListener("click", function() {
     });
 
     renderProducts();
-    populateTrendProducts();
 });
 
 // Monthly historical price chart
