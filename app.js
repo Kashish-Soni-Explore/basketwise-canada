@@ -242,4 +242,156 @@ searchButton.addEventListener("click", function() {
     });
 
     renderProducts();
+    populateTrendProducts();
 });
+
+// Monthly historical price chart
+
+let priceTrendChart = null;
+
+const trendProductFilter =
+    document.getElementById("trendProductFilter");
+
+function populateTrendProducts() {
+    const products = [
+        ...new Set(allProducts.map(row => row.Products))
+    ].sort();
+
+    trendProductFilter.innerHTML =
+        '<option value="">Select a product</option>';
+
+    products.forEach(product => {
+        const option = document.createElement("option");
+
+        option.value = product;
+        option.textContent = product;
+
+        trendProductFilter.appendChild(option);
+    });
+
+    // Automatically select the first product
+    if (products.length > 0) {
+        trendProductFilter.value = products[0];
+        renderTrendChart();
+    }
+}
+
+function renderTrendChart() {
+    if (!trendProductFilter || !trendProductFilter.value) {
+        return;
+    }
+
+    const selectedProduct = trendProductFilter.value;
+    const selectedLocation = provinceFilter.value;
+
+    // Find historical records for the selected product and location
+    const historicalData = allProducts
+        .filter(row =>
+            row.Products === selectedProduct &&
+            row.GEO === selectedLocation
+        )
+        .sort((a, b) => dateValue(a.REF_DATE) - dateValue(b.REF_DATE));
+
+    const labels = historicalData.map(row =>
+        formatMonth(row.REF_DATE)
+    );
+
+    const prices = historicalData.map(row => {
+        const available =
+            row.PRICE_STATUS === "Available" &&
+            row.VALUE !== "" &&
+            Number.isFinite(Number(row.VALUE));
+
+        return available ? Number(row.VALUE) : null;
+    });
+
+    const chartCanvas =
+        document.getElementById("priceTrendChart");
+
+    if (priceTrendChart) {
+        priceTrendChart.destroy();
+    }
+
+    priceTrendChart = new Chart(chartCanvas, {
+        type: "line",
+
+        data: {
+            labels: labels,
+
+            datasets: [{
+                label: selectedProduct + " Average Price",
+                data: prices,
+                borderColor: "#176b43",
+                backgroundColor: "rgba(23, 107, 67, 0.12)",
+                borderWidth: 2,
+                pointRadius: 2,
+                tension: 0.25,
+                fill: true,
+                spanGaps: false
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: true
+                },
+
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            if (context.parsed.y === null) {
+                                return "Price not available";
+                            }
+
+                            return "Average price: $" +
+                                context.parsed.y.toFixed(2);
+                        }
+                    }
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: false,
+
+                    ticks: {
+                        callback: function(value) {
+                            return "$" + value.toFixed(2);
+                        }
+                    },
+
+                    title: {
+                        display: true,
+                        text: "Average Price (CAD)"
+                    }
+                },
+
+                x: {
+                    title: {
+                        display: true,
+                        text: "Month"
+                    },
+
+                    ticks: {
+                        maxTicksLimit: 12
+                    }
+                }
+            }
+        }
+    });
+}
+
+// Update chart when product or province changes
+trendProductFilter.addEventListener(
+    "change",
+    renderTrendChart
+);
+
+provinceFilter.addEventListener(
+    "change",
+    renderTrendChart
+);
