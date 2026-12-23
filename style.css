@@ -1335,3 +1335,207 @@ nav a {
         font-size: 21px;
     }
 }
+
+
+
+
+/* =========================================
+   STEP 8.2.4 - HISTORICAL PRICE ANALYSIS
+========================================= */
+
+#historicalAnalysis {
+    width: 100%;
+    max-width: 1200px;
+    margin: 45px auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+#historicalAnalysis h2 {
+    margin-bottom: 10px;
+    color: #1f2937;
+}
+
+#historicalAnalysis .section-description {
+    color: #6b7280;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.history-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.history-controls label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.history-controls select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+#historyBtn {
+    min-height: 44px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#historyBtn:hover {
+    background: #1d4ed8;
+}
+
+#historyBtn:focus-visible,
+.history-controls select:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+#historyStatus {
+    margin: 15px 0 20px;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+.history-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.history-card {
+    min-width: 0;
+    padding: 22px 16px;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.history-card h3 {
+    margin: 0 0 14px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.history-card p {
+    margin: 0;
+    color: #1e293b;
+    font-size: 23px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.history-chart-container {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    margin: 30px 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+#historyExplanation {
+    margin: 20px 0;
+    padding: 16px;
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    border-radius: 8px;
+    color: #374151;
+    line-height: 1.7;
+}
+
+#historicalAnalysis .data-note {
+    margin-top: 20px;
+    color: #6b7280;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    #historicalAnalysis {
+        padding: 24px;
+    }
+
+    .history-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .history-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #historyBtn {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    #historicalAnalysis {
+        margin: 25px auto;
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    .history-controls {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    #historyBtn {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .history-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .history-card {
+        padding: 18px 12px;
+    }
+
+    .history-card p {
+        font-size: 21px;
+    }
+
+    .history-chart-container {
+        height: 280px;
+        padding: 10px;
+        margin: 20px 0;
+    }
+
+    #historicalAnalysis h2 {
+        font-size: 22px;
+    }
+}
